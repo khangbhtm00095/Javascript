@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechZone - Cửa hàng Công nghệ & Phụ kiện</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="asm2.html" class="logo">Tech<span>Zone</span></a>
+      <nav class="nav">
+        <a href="asm2.html" class="active">Trang chủ</a>
+        <a href="categories.html">Danh mục</a>
+        <a href="asm2.html#flash-sale">Flash Sale</a>
+        <a href="asm2.html#contact-section">Liên hệ</a>
+      </nav>
+      <div class="header-actions">
+        <button id="btn-open-cart" class="btn btn-primary btn-sm" type="button">
+          🛒 Giỏ hàng (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="geo-banner" class="geo-banner hidden">
+    <div class="container geo-inner">
+      <span id="geo-message"></span>
+      <button id="btn-close-geo" class="btn-close-inline" type="button">×</button>
+    </div>
+  </div>
+
+  <section class="slider-section">
+    <div class="slider" id="hero-slider">
+      <div class="slides" id="slider-track"></div>
+      <button class="slider-btn prev" id="prev-slide" aria-label="Slide trước">❮</button>
+      <button class="slider-btn next" id="next-slide" aria-label="Slide tiếp">❯</button>
+      <div class="slider-dots" id="slider-dots"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="toolbar">
+        <input type="text" id="search-input" class="input" placeholder="Tìm kiếm tên sản phẩm (VD: Tai nghe, Bàn phím, Chuột...)" />
+        <select id="sort-select" class="select">
+          <option value="default">Sắp xếp: Mặc định</option>
+          <option value="price-asc">Giá: Thấp đến Cao</option>
+          <option value="price-desc">Giá: Cao đến Thấp</option>
+          <option value="name-asc">Tên: A - Z</option>
+        </select>
+      </div>
+
+      <div class="product-group">
+        <div class="section-header">
+          <h2>🆕 Sản phẩm mới</h2>
+          <a href="categories.html?group=new" class="link-more">Xem tất cả</a>
+        </div>
+        <div class="product-grid" id="new-products"></div>
+      </div>
+
+      <div class="product-group">
+        <div class="section-header">
+          <h2>🔥 Sản phẩm hot</h2>
+          <a href="categories.html?group=hot" class="link-more">Xem tất cả</a>
+        </div>
+        <div class="product-grid" id="hot-products"></div>
+      </div>
+
+      <div class="product-group">
+        <div class="section-header">
+          <h2>🎁 Sản phẩm khuyến mãi</h2>
+          <a href="categories.html?group=sale" class="link-more">Xem tất cả</a>
+        </div>
+        <div class="product-grid" id="sale-products"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact-section" class="section bg-light">
+    <div class="container form-wrapper">
+      <div>
+        <h2>📩 Liên hệ & Nhận ưu đãi</h2>
+        <p>Gửi câu hỏi hoặc đăng ký nhận thông tin sản phẩm mới từ TechZone.</p>
+        <ul class="info-list">
+          <li><strong>Hotline:</strong> 1900 6868</li>
+          <li><strong>Email:</strong> support@techzone.vn</li>
+          <li><strong>Địa chỉ:</strong> 22 Tôn Thất Thuyết, Cầu Giấy, Hà Nội</li>
+        </ul>
+      </div>
+
+      <form id="contact-form" class="card-form" novalidate>
+        <div class="form-group">
+          <label for="fullname">Họ và tên *</label>
+          <input type="text" id="fullname" name="fullname" placeholder="Nguyễn Văn An"/>
+          <small class="error-msg" id="err-fullname"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" placeholder="an.nguyen@example.com"/>
+          <small class="error-msg" id="err-email"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Số điện thoại *</label>
+          <input type="text" id="phone" name="phone" placeholder="0912345678" />
+          <small class="error-msg" id="err-phone"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Nội dung *</label>
+          <textarea id="message" name="message" rows="3" placeholder="Tôi cần tư vấn sản phẩm..."></textarea>
+          <small class="error-msg" id="err-message"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Gửi thông tin</button>
+        <div id="form-success" class="alert-success hidden"></div>
+      </form>
+    </div>
+  </section>
+
+  <div id="product-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="close-modal-backdrop"></div>
+    <div class="modal-content modal-lg">
+      <button class="modal-close" id="close-product-modal" type="button">×</button>
+      <div id="product-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="cart-drawer" class="drawer hidden" role="dialog" aria-modal="true">
+    <div class="drawer-backdrop" id="close-cart-backdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>🛒 Giỏ hàng của bạn</h3>
+        <button class="modal-close" id="close-cart-drawer" type="button">×</button>
+      </div>
+      <div class="drawer-body" id="cart-items-container"></div>
+      <div class="drawer-footer">
+        <div class="coupon-row">
+          <input type="text" id="coupon-input" class="input input-sm" placeholder="Mã giảm giá (VD: TECH10)"/>
+          <button id="btn-apply-coupon" class="btn btn-outline btn-sm" type="button">Áp dụng</button>
+        </div>
+        <small id="coupon-msg" class="coupon-msg"></small>
+        <div class="summary-line">
+          <span>Tạm tính:</span>
+          <strong id="cart-subtotal">0đ</strong>
+        </div>
+        <div class="summary-line">
+          <span>Giảm giá:</span>
+          <strong id="cart-discount">0đ</strong>
+        </div>
+        <div class="summary-line total">
+          <span>Tổng thanh toán:</span>
+          <strong id="cart-total">0đ</strong>
+        </div>
+        <button id="btn-checkout" class="btn btn-primary btn-block" type="button">Đặt hàng ngay</button>
+        <div id="checkout-msg" class="alert-success hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 TechZone - Assignment Lập trình cơ sở với Javascript (WEB1044).</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

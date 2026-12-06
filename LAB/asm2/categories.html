@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Danh mục sản phẩm - TechZone</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="asm2.html" class="logo">Tech<span>Zone</span></a>
+      <nav class="nav">
+        <a href="asm2.html">Trang chủ</a>
+        <a href="categories.html" class="active">Danh mục</a>
+        <a href="asm2.html#flash-sale">Flash Sale</a>
+        <a href="asm2.html#contact-section">Liên hệ</a>
+      </nav>
+      <div class="header-actions">
+        <button id="btn-open-cart" class="btn btn-primary btn-sm" type="button">
+          🛒 Giỏ hàng (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h1>Danh mục sản phẩm</h1>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-tabs" id="group-filters">
+          <button class="filter-btn active" data-group="all" type="button">Tất cả</button>
+          <button class="filter-btn" data-group="new" type="button">Sản phẩm mới</button>
+          <button class="filter-btn" data-group="hot" type="button">Sản phẩm hot</button>
+          <button class="filter-btn" data-group="sale" type="button">Sản phẩm khuyến mãi</button>
+        </div>
+
+        <select id="category-select" class="select">
+          <option value="all">Mọi danh mục</option>
+          <option value="audio">Âm thanh</option>
+          <option value="keyboard">Bàn phím & Chuột</option>
+          <option value="monitor">Màn hình & Phụ kiện</option>
+        </select>
+      </div>
+
+      <div class="product-grid" id="category-products"></div>
+    </div>
+  </section>
+
+  <div id="product-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="close-modal-backdrop"></div>
+    <div class="modal-content modal-lg">
+      <button class="modal-close" id="close-product-modal" type="button">×</button>
+      <div id="product-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="cart-drawer" class="drawer hidden" role="dialog" aria-modal="true">
+    <div class="drawer-backdrop" id="close-cart-backdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>🛒 Giỏ hàng của bạn</h3>
+        <button class="modal-close" id="close-cart-drawer" type="button">×</button>
+      </div>
+      <div class="drawer-body" id="cart-items-container"></div>
+      <div class="drawer-footer">
+        <div class="coupon-row">
+          <input type="text" id="coupon-input" class="input input-sm" placeholder="Mã giảm giá (VD: TECH10)"/>
+          <button id="btn-apply-coupon" class="btn btn-outline btn-sm" type="button">Áp dụng</button>
+        </div>
+        <small id="coupon-msg" class="coupon-msg"></small>
+        <div class="summary-line">
+          <span>Tạm tính:</span>
+          <strong id="cart-subtotal">0đ</strong>
+        </div>
+        <div class="summary-line">
+          <span>Giảm giá:</span>
+          <strong id="cart-discount">0đ</strong>
+        </div>
+        <div class="summary-line total">
+          <span>Tổng thanh toán:</span>
+          <strong id="cart-total">0đ</strong>
+        </div>
+        <button id="btn-checkout" class="btn btn-primary btn-block" type="button">Đặt hàng ngay</button>
+        <div id="checkout-msg" class="alert-success hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 TechZone - Assignment Lập trình cơ sở với Javascript (WEB1044).</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bài 5</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 24px; background: #f4f6f9; }
+    .cart-wrapper { max-width: 720px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 10px; }
+    .cart-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      align-items: center;
+      padding: 12px 8px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .cart-header { font-weight: bold; background: #f9fafb; }
+    .total-box { text-align: right; margin-top: 16px; font-size: 18px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="cart-wrapper">
+    <h2>Giỏ hàng (Render bằng HTML Template)</h2>
+    <div class="cart-row cart-header">
+      <div>Sản phẩm</div>
+      <div>Đơn giá</div>
+      <div>Số lượng</div>
+      <div>Thành tiền</div>
+    </div>
+    <div id="template-cart-list"></div>
+    <div class="total-box" id="template-total">Tổng tiền: 0đ</div>
+  </div>
+
+  <template id="cart-item-template">
+    <div class="cart-row">
+      <div class="item-name"></div>
+      <div class="item-price"></div>
+      <div class="item-qty"></div>
+      <div class="item-subtotal"></div>
+    </div>
+  </template>
+
+  <script>
+    const cartData = [
+      { name: "Cà phê xanh", price: 180000, quantity: 1 },
+      { name: "Cà phê Arabica", price: 120000, quantity: 2 }
+    ];
+
+    const listEl = document.getElementById("template-cart-list");
+    const totalEl = document.getElementById("template-total");
+    const template = document.getElementById("cart-item-template");
+
+    function renderWithTemplate(data) {
+      listEl.innerHTML = "";
+      let total = 0;
+
+      data.forEach((item) => {
+        const clone = template.content.cloneNode(true);
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        clone.querySelector(".item-name").textContent = item.name;
+        clone.querySelector(".item-price").textContent = item.price.toLocaleString("vi-VN") + "đ";
+        clone.querySelector(".item-qty").textContent = item.quantity;
+        clone.querySelector(".item-subtotal").textContent = subtotal.toLocaleString("vi-VN") + "đ";
+
+        listEl.appendChild(clone);
+      });
+
+      totalEl.textContent = "Tổng tiền: " + total.toLocaleString("vi-VN") + "đ";
+    }
+
+    renderWithTemplate(cartData);
+  </script>
+</body>
+</html>

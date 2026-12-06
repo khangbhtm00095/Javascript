@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bài 2</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle, #e61919 0%, #7a0404 100%);
+      color: #fff;
+    }
+    .sale-box {
+      text-align: center;
+      padding: 36px 24px;
+      max-width: 780px;
+      width: 100%;
+    }
+    .ribbon {
+      display: inline-block;
+      background: linear-gradient(180deg, #ffe066, #f4a200);
+      color: #b80000;
+      font-size: 36px;
+      font-weight: 900;
+      padding: 10px 36px;
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      letter-spacing: 2px;
+    }
+    .subtitle {
+      margin: 18px 0 26px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .time-card {
+      background: linear-gradient(180deg, #ffd147, #d88a00);
+      padding: 8px;
+      border-radius: 10px;
+      width: 135px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+    .digits {
+      background: #141414;
+      color: #ffd66b;
+      font-size: 48px;
+      font-weight: 800;
+      padding: 18px 0;
+      border-radius: 6px;
+      position: relative;
+    }
+    .digits::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      background: rgba(0, 0, 0, 0.65);
+    }
+    .label {
+      margin-top: 8px;
+      color: #1a1a1a;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="sale-box">
+    <div class="ribbon">BIG SALE</div>
+    <div class="subtitle">ENDS IN</div>
+
+    <div class="countdown">
+      <div class="time-card">
+        <div class="digits" id="days">02</div>
+        <div class="label">DAYS</div>
+      </div>
+      <div class="time-card">
+        <div class="digits" id="hours">20</div>
+        <div class="label">HOURS</div>
+      </div>
+      <div class="time-card">
+        <div class="digits" id="minutes">15</div>
+        <div class="label">MINUTES</div>
+      </div>
+      <div class="time-card">
+        <div class="digits" id="seconds">27</div>
+        <div class="label">SECONDS</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let remainingSeconds =
+      2 * 86400 + 20 * 3600 + 15 * 60 + 27;
+
+    const padZero = (num) => String(num).padStart(2, "0");
+
+    function renderCountdown() {
+      const total = Math.max(0, remainingSeconds);
+      const days = Math.floor(total / 86400);
+      const hours = Math.floor((total % 86400) / 3600);
+      const minutes = Math.floor((total % 3600) / 60);
+      const seconds = total % 60;
+
+      document.getElementById("days").textContent = padZero(days);
+      document.getElementById("hours").textContent = padZero(hours);
+      document.getElementById("minutes").textContent = padZero(minutes);
+      document.getElementById("seconds").textContent = padZero(seconds);
+    }
+
+    renderCountdown();
+
+    const timer = setInterval(() => {
+      if (remainingSeconds <= 0) {
+        clearInterval(timer);
+        return;
+      }
+      remainingSeconds--;
+      renderCountdown();
+    }, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Lab 5</title>
+  </head>
+  <body>
+    <script>
+      console.log("Bài 1:");
+      function Category(id, name) {
+        this.id = id;
+        this.name = name;
+
+        this.info = function () {
+          return `Category [ID: ${this.id}, Name: ${this.name}]`;
+        };
+      }
+
+      const category1 = new Category(1, "Electronics");
+      console.log(category1.info());
+
+      console.log("Bài 2:");
+      class Product {
+        constructor(name, price, description, quantity) {
+          this.name = name;
+          this.price = price;
+          this.description = description;
+          this.quantity = quantity;
+        }
+
+        getDiscountedPrice(percent) {
+          if (percent < 0 || percent > 100) {
+            throw new Error(
+              "Phần trăm giảm giá phải nằm trong khoảng 0 đến 100.",
+            );
+          }
+          return this.price * (1 - percent / 100);
+        }
+
+        updateQuantity(amount) {
+          const newQty = this.quantity + amount;
+          if (newQty < 0) {
+            console.log(
+              `Không đủ tồn kho cho "${this.name}". Hiện có: ${this.quantity}`,
+            );
+            return this.quantity;
+          }
+          this.quantity = newQty;
+          return this.quantity;
+        }
+
+        isInStock() {
+          return this.quantity > 0;
+        }
+
+        getInfo() {
+          return `Product: ${this.name} | Price: ${this.price} | Quantity: ${this.quantity} | In Stock: ${this.isInStock() ? "Yes" : "No"} | Desc: ${this.description}`;
+        }
+
+        totalValue() {
+          return this.price * this.quantity;
+        }
+      }
+
+      const laptop = new Product("Laptop Dell XPS", 25000000, "Mỏng nhẹ, màn hình FHD+", 10);
+      console.log(laptop.getInfo());
+      console.log("Giá sau giảm 15%:", laptop.getDiscountedPrice(15));
+      laptop.updateQuantity(-3);
+      console.log("Số lượng sau khi xuất 3:", laptop.quantity);
+      console.log("Tổng giá trị tồn kho:", laptop.totalValue());
+
+      console.log("Bài 3:");
+      class Cart {
+        constructor() {
+          this.items = [];
+        }
+
+        addProduct(product, qty = 1) {
+          if (qty <= 0) {
+            console.log("Số lượng thêm vào phải lớn hơn 0.");
+            return;
+          }
+          if (!product.isInStock() || product.quantity < qty) {
+            console.log(
+              `Sản phẩm "${product.name}" không đủ số lượng trong kho.`,
+            );
+            return;
+          }
+
+          const existingItem = this.items.find(
+            (item) => item.product.name === product.name,
+          );
+
+          if (existingItem) {
+            const totalDesired = existingItem.quantity + qty;
+            if (product.quantity < totalDesired) {
+              console.log(
+                `Không thể thêm vượt quá tồn kho (${product.quantity}) của "${product.name}".`,
+              );
+              return;
+            }
+            existingItem.quantity = totalDesired;
+          } else {
+            this.items.push({ product, quantity: qty });
+          }
+        }
+
+        removeProduct(productName) {
+          const initialLength = this.items.length;
+          this.items = this.items.filter(
+            (item) =>
+              item.product.name.toLowerCase() !== productName.toLowerCase(),
+          );
+          return this.items.length < initialLength;
+        }
+
+        updateProductQuantity(productName, qty) {
+          const item = this.items.find(
+            (i) => i.product.name.toLowerCase() === productName.toLowerCase(),
+          );
+          if (!item) {
+            console.log(`Không tìm thấy "${productName}" trong giỏ hàng.`);
+            return;
+          }
+
+          if (qty <= 0) {
+            this.removeProduct(productName);
+            return;
+          }
+
+          if (item.product.quantity < qty) {
+            console.log(
+              `Số lượng vượt quá tồn kho (${item.product.quantity}).`,
+            );
+            return;
+          }
+
+          item.quantity = qty;
+        }
+
+        getTotal() {
+          return this.items.reduce(
+            (sum, item) => sum + item.product.price * item.quantity,
+            0,
+          );
+        }
+
+        getCartInfo() {
+          if (this.items.length === 0) {
+            return "Giỏ hàng đang trống.";
+          }
+          return this.items.map((item, index) => ({
+            stt: index + 1,
+            name: item.product.name,
+            price: item.product.price,
+            quantity: item.quantity,
+            subtotal: item.product.price * item.quantity,
+          }));
+        }
+      }
+
+      const mouse = new Product("Chuột Logitech G102",500000,"Chuột gaming có dây",20,
+      );
+      const cart = new Cart();
+      cart.addProduct(laptop, 1);
+      cart.addProduct(mouse, 2);
+      cart.updateProductQuantity("Chuột Logitech G102", 3);
+      console.log("Danh sách giỏ hàng:", cart.getCartInfo());
+      console.log("Tổng tiền:", cart.getTotal());
+
+      console.log("Bài 4:");
+      class User {
+        constructor(id, name, email) {
+          this.id = id;
+          this.name = name;
+          this.email = email;
+          this.isActive = true;
+        }
+
+        getInfo() {
+          return `[${this.id}] ${this.name} (${this.email}) - Trạng thái: ${
+            this.isActive ? "Hoạt động" : "Tạm khóa"
+          }`;
+        }
+
+        updateEmail(newEmail) {
+          if (!newEmail || !newEmail.includes("@")) {
+            console.log("Email không hợp lệ!");
+            return false;
+          }
+          this.email = newEmail;
+          return true;
+        }
+
+        toggleStatus() {
+          this.isActive = !this.isActive;
+        }
+      }
+
+      class OrderProduct {
+        constructor(id, name, price, stock = 0) {
+          this.id = id;
+          this.name = name;
+          this.price = price;
+          this.stock = stock;
+        }
+
+        formatPrice() {
+          return `${this.price.toLocaleString("vi-VN")} VNĐ`;
+        }
+
+        isAvailable(quantity = 1) {
+          return this.stock >= quantity;
+        }
+
+        addStock(quantity) {
+          if (quantity > 0) {
+            this.stock += quantity;
+          }
+        }
+
+        reduceStock(quantity) {
+          if (!this.isAvailable(quantity)) {
+            console.log(`Không đủ tồn kho cho sản phẩm: ${this.name}`);
+            return false;
+          }
+          this.stock -= quantity;
+          return true;
+        }
+      }
+
+      class Order {
+        constructor(orderId, user) {
+          this.orderId = orderId;
+          this.user = user;
+          this.items = [];
+          this.status = "PENDING";
+        }
+
+        addItem(product, quantity = 1) {
+          if (!product.isAvailable(quantity)) {
+            console.log("Không thể thêm vào đơn hàng do hết hàng.");
+            return false;
+          }
+          const existing = this.items.find(
+            (item) => item.product.id === product.id,
+          );
+          if (existing) {
+            existing.quantity += quantity;
+          } else {
+            this.items.push({ product, quantity });
+          }
+          return true;
+        }
+
+        calculateTotal() {
+          return this.items.reduce(
+            (total, item) => total + item.product.price * item.quantity,
+            0,
+          );
+        }
+
+        checkout() {
+          if (this.items.length === 0) {
+            console.log("Đơn hàng trống!");
+            return false;
+          }
+          for (const item of this.items) {
+            if (!item.product.reduceStock(item.quantity)) {
+              return false;
+            }
+          }
+          this.status = "PAID";
+          console.log(
+            `Đơn hàng #${this.orderId} của ${this.user.name} đã thanh toán: ${this.calculateTotal().toLocaleString("vi-VN")} VNĐ`,
+          );
+          return true;
+        }
+      }
+
+      const u1 = new User(1, "Minh", "minh@example.com");
+      const p1 = new OrderProduct(101, "Bàn phím cơ", 1200000, 5);
+      const order1 = new Order("DH001", u1);
+
+      order1.addItem(p1, 2);
+      order1.checkout();
+      console.log("Tồn kho còn lại:", p1.stock);
+
+      console.log("Bài 5:");
+      class Book {
+        constructor(id, title, author, totalCopies) {
+          this.id = id;
+          this.title = title;
+          this.author = author;
+          this.totalCopies = totalCopies;
+          this.availableCopies = totalCopies;
+        }
+
+        isAvailable() {
+          return this.availableCopies > 0;
+        }
+
+        borrowCopy() {
+          if (!this.isAvailable()) {
+            return false;
+          }
+          this.availableCopies -= 1;
+          return true;
+        }
+
+        returnCopy() {
+          if (this.availableCopies < this.totalCopies) {
+            this.availableCopies += 1;
+            return true;
+          }
+          return false;
+        }
+
+        getInfo() {
+          return `[${this.id}] "${this.title}" - ${this.author} (Còn: ${this.availableCopies}/${this.totalCopies})`;
+        }
+      }
+
+      class Library {
+        constructor(name) {
+          this.name = name;
+          this.books = [];
+          this.borrowRecords = [];
+        }
+
+        addBook(book) {
+          this.books.push(book);
+        }
+
+        findBooks(keyword) {
+          const q = keyword.toLowerCase();
+          return this.books.filter(
+            (b) =>
+              b.title.toLowerCase().includes(q) ||
+              b.author.toLowerCase().includes(q),
+          );
+        }
+
+        borrowBook(bookId, borrowerName) {
+          const book = this.books.find((b) => b.id === bookId);
+          if (!book) {
+            return { ok: false, message: "Không tìm thấy sách." };
+          }
+          if (!book.borrowCopy()) {
+            return {
+              ok: false,
+              message: `Sách "${book.title}" đã hết bản mượn.`,
+            };
+          }
+
+          const record = {
+            recordId: `BR-${Date.now()}`,
+            bookId: book.id,
+            bookTitle: book.title,
+            borrowerName,
+            borrowedAt: new Date().toISOString(),
+            returnedAt: null,
+          };
+          this.borrowRecords.push(record);
+          return {
+            ok: true,
+            message: `Mượn thành công "${book.title}" cho ${borrowerName}.`,
+            record,
+          };
+        }
+
+        returnBook(recordId) {
+          const record = this.borrowRecords.find(
+            (r) => r.recordId === recordId,
+          );
+          if (!record) {
+            return { ok: false, message: "Không tìm thấy phiếu mượn." };
+          }
+          if (record.returnedAt) {
+            return {
+              ok: false,
+              message: "Phiếu mượn này đã được trả trước đó.",
+            };
+          }
+
+          const book = this.books.find((b) => b.id === record.bookId);
+          if (book) {
+            book.returnCopy();
+          }
+          record.returnedAt = new Date().toISOString();
+          return { ok: true, message: `Đã trả sách "${record.bookTitle}".` };
+        }
+
+        getAvailableBooks() {
+          return this.books.filter((b) => b.isAvailable());
+        }
+      }
+
+      const lib = new Library("Thư viện sách");
+      lib.addBook(new Book("B01", "Doremon", "Fujiko Mine", 3));
+      lib.addBook(new Book("B02", "7 viên ngọc rồng", "Takeshi Obata", 2));
+
+      const res1 = lib.borrowBook("B01", "Nguyễn Văn A");
+      console.log(res1.message);
+      console.log(
+        "Sách có thể mượn:",
+        lib.getAvailableBooks().map((b) => b.getInfo()),
+      );
+      if (res1.ok) {
+        console.log(lib.returnBook(res1.record.recordId).message);
+      }
+    </script>
+  </body>
+</html>

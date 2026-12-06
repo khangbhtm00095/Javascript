@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 1</title>
+</head>
+<body>
+  <button class="show-info" id="showInfo" type="button">Xem thông tin sinh viên</button>
+  <main class="card" id="studentInfo" hidden>
+    <h1>Thông tin sinh viên</h1>
+    <p><strong>Họ và tên:</strong> Vũ Văn An</p>
+    <p><strong>Mã sinh viên:</strong> PH59805</p>
+    <p><strong>Ngày sinh:</strong> 06/12/2005</p>
+    <p><strong>Nơi sinh:</strong> Hà Nội</p>
+    <p><strong>Chuyên ngành:</strong> Lập trình Web-Backend</p>
+    <p><strong>Trường:</strong> FPT Polytechnic</p>
+  </main>
+  <script>
+    document.getElementById("showInfo").addEventListener("click", () => {
+      document.getElementById("studentInfo").hidden = false;
+      document.getElementById("showInfo").hidden = true;
+    });
+  </script>
+</body>
+</html>
