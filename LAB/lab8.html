@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lab 8</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 24px;
+      transition: background-color 0.25s, color 0.25s;
+    }
+    body.light {
+      background-color: #ffffff;
+      color: #000000;
+    }
+    body.dark {
+      background-color: #121212;
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    section {
+      border: 1px solid #8884;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    button {
+      padding: 8px 14px;
+      cursor: pointer;
+      border-radius: 6px;
+      border: 1px solid #888;
+      margin-right: 6px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .card {
+      border: 1px solid #8884;
+      border-radius: 8px;
+      padding: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+    th, td {
+      border: 1px solid #8884;
+      padding: 8px;
+      text-align: left;
+    }
+    .register-box {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 24px;
+      border-radius: 10px;
+      border: 1px solid #8884;
+    }
+    .register-box h2 {
+      text-align: center;
+      color: #3b6fd8;
+      margin-top: 0;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="password"],
+    .form-group input[type="number"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #bbb;
+      color: #000;
+      background: #fff;
+    }
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      background-color: #3b6fd8;
+      color: #fff;
+      border: none;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .error-msg {
+      color: #e53935;
+      font-size: 13px;
+      margin-top: 4px;
+      min-height: 16px;
+    }
+    .success-msg {
+      color: #2e7d32;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+    .suggestion-card h3 {
+      margin-top: 0;
+      color: #3b6fd8;
+    }
+    .suggestion-card p {
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section>
+      <button id="lightBtn" type="button">Light Mode</button>
+      <button id="darkBtn" type="button">Dark Mode</button>
+    </section>
+
+    <section>
+      <h3>Danh sách sản phẩm</h3>
+      <div id="productList" class="grid"></div>
+
+      <h3>Giỏ hàng của bạn</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Sản phẩm</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Thành tiền</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="cartBody"></tbody>
+      </table>
+
+      <p><strong>Tổng tiền: <span id="cartTotal">0</span> đ</strong></p>
+      <button id="checkoutBtn" type="button">Thanh Toán</button>
+      <p id="checkoutStatus"></p>
+    </section>
+
+    <section>
+      <div class="register-box">
+        <h2>ĐĂNG KÝ TÀI KHOẢN</h2>
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="Nhập email của bạn"/>
+            <div class="error-msg" id="emailError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Mật khẩu</label>
+            <input id="password" type="password" placeholder="Nhập mật khẩu"/>
+            <div class="error-msg" id="passwordError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Số điện thoại</label>
+            <input id="phone" type="text" placeholder="Nhập số điện thoại"/>
+            <div class="error-msg" id="phoneError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="age">Tuổi</label>
+            <input id="age" type="number" placeholder="Nhập tuổi của bạn"/>
+            <div class="error-msg" id="ageError"></div>
+          </div>
+
+          <div class="checkbox-group">
+            <input id="terms" type="checkbox" />
+            <label for="terms" style="margin:0; font-weight:normal;">Đồng ý với điều khoản</label>
+          </div>
+          <div class="error-msg" id="termsError" style="margin-bottom:12px;"></div>
+
+          <button class="btn-submit" type="submit">ĐĂNG KÝ</button>
+          <div class="success-msg" id="registerSuccess"></div>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <div class="grid">
+        <article class="card suggestion-card">
+          <h3>1. Tìm kiếm và lọc sản phẩm</h3>
+          <p>Cho phép khách hàng tìm theo tên, lọc theo danh mục, khoảng giá hoặc mức độ phổ biến. Chức năng này giúp khách nhanh chóng tìm được món đồ phù hợp.</p>
+        </article>
+        <article class="card suggestion-card">
+          <h3>2. Danh sách yêu thích</h3>
+          <p>Khách hàng có thể lưu sản phẩm muốn mua để xem lại sau. Danh sách được lưu trên trình duyệt bằng LocalStorage, kể cả khi tải lại trang.</p>
+        </article>
+        <article class="card suggestion-card">
+          <h3>3. Đánh giá và nhận xét sản phẩm</h3>
+          <p>Cho phép người mua chấm sao và viết nhận xét sau khi mua hàng. Đánh giá giúp khách hàng tham khảo chất lượng và giúp cửa hàng cải thiện sản phẩm.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const lightBtn = document.getElementById("lightBtn");
+    const darkBtn = document.getElementById("darkBtn");
+
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme) {
+      document.body.classList.add(savedTheme);
+    } else {
+      document.body.classList.add("light");
+    }
+
+    lightBtn.addEventListener("click", () => {
+      document.body.classList.remove("dark");
+      document.body.classList.add("light");
+      localStorage.setItem("theme", "light");
+    });
+
+    darkBtn.addEventListener("click", () => {
+      document.body.classList.remove("light");
+      document.body.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    });
+    const products = [
+      { id: 1, name: "Áo Thun Basic", price: 150000 },
+      { id: 2, name: "Giày Sneaker", price: 650000 },
+      { id: 3, name: "Balo Laptop", price: 420000 }
+    ];
+
+    const CART_KEY = "lab8_cart";
+    let cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+
+    const productListEl = document.getElementById("productList");
+    const cartBodyEl = document.getElementById("cartBody");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const checkoutStatus = document.getElementById("checkoutStatus");
+
+    function saveCart() {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    }
+
+    function formatVND(num) {
+      return num.toLocaleString("vi-VN");
+    }
+
+    function renderProducts() {
+      productListEl.innerHTML = products
+        .map(
+          (p) => `
+          <div class="card">
+            <h4>${p.name}</h4>
+            <p>Giá: ${formatVND(p.price)} đ</p>
+            <button type="button" onclick="addToCart(${p.id})">Thêm vào giỏ</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function addToCart(productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find((i) => i.id === productId);
+      if (!item) return;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== productId);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function removeItem(productId) {
+      cart = cart.filter((i) => i.id !== productId);
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      if (cart.length === 0) {
+        cartBodyEl.innerHTML = `<tr><td colspan="5">Giỏ hàng đang trống</td></tr>`;
+        cartTotalEl.textContent = "0";
+        return;
+      }
+
+      let total = 0;
+      cartBodyEl.innerHTML = cart
+        .map((item) => {
+          const subtotal = item.price * item.qty;
+          total += subtotal;
+          return `
+            <tr>
+              <td>${item.name}</td>
+              <td>${formatVND(item.price)} đ</td>
+              <td>
+                <button type="button" onclick="changeQty(${item.id}, -1)">-</button>
+                <span>${item.qty}</span>
+                <button type="button" onclick="changeQty(${item.id}, 1)">+</button>
+              </td>
+              <td>${formatVND(subtotal)} đ</td>
+              <td><button type="button" onclick="removeItem(${item.id})">Xóa</button></td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      cartTotalEl.textContent = formatVND(total);
+    }
+
+    const SUCCESS_TEXT = "Chúc mừng bạn đã mua hàng thành công";
+
+    function triggerSuccessNotification() {
+      new Notification("Thông báo đơn hàng", {
+        body: SUCCESS_TEXT
+      });
+      checkoutStatus.textContent = SUCCESS_TEXT + " (Đã gửi Notification hệ thống).";
+      cart = [];
+      saveCart();
+      renderCart();
+    }
+
+    checkoutBtn.addEventListener("click", async () => {
+      if (cart.length === 0) {
+        checkoutStatus.textContent = "Vui lòng thêm sản phẩm vào giỏ trước khi thanh toán.";
+        return;
+      }
+
+      if (!("Notification" in window)) {
+        checkoutStatus.textContent = `${SUCCESS_TEXT} (Trình duyệt không hỗ trợ Notification API).`;
+        cart = [];
+        saveCart();
+        renderCart();
+        return;
+      }
+
+      if (Notification.permission === "granted") {
+        triggerSuccessNotification();
+      } else if (Notification.permission === "denied") {
+        checkoutStatus.textContent =
+          "Bạn chưa cấp quyền Notification (đang bị từ chối). Hãy bật quyền Thông báo trong cài đặt trình duyệt để nhận thông báo hệ thống.";
+      } else {
+        const permission = await Notification.requestPermission();
+        if (permission === "granted") {
+          triggerSuccessNotification();
+        } else {
+          checkoutStatus.textContent =
+            "Bạn chưa cấp quyền hiển thị thông báo hệ thống. Vui lòng cấp quyền để nhận thông báo.";
+        }
+      }
+    });
+
+    const registerForm = document.getElementById("registerForm");
+
+    registerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const phone = document.getElementById("phone").value.trim();
+      const ageRaw = document.getElementById("age").value.trim();
+      const termsChecked = document.getElementById("terms").checked;
+
+      const emailError = document.getElementById("emailError");
+      const passwordError = document.getElementById("passwordError");
+      const phoneError = document.getElementById("phoneError");
+      const ageError = document.getElementById("ageError");
+      const termsError = document.getElementById("termsError");
+      const registerSuccess = document.getElementById("registerSuccess");
+
+      emailError.textContent = "";
+      passwordError.textContent = "";
+      phoneError.textContent = "";
+      ageError.textContent = "";
+      termsError.textContent = "";
+      registerSuccess.textContent = "";
+
+      let isValid = true;
+
+      if (!email || !validator.isEmail(email)) {
+        emailError.textContent = "Email không hợp lệ.";
+        isValid = false;
+      }
+
+      const strongPassword = validator.isStrongPassword(password, {
+        minLength: 6,
+        minLowercase: 1,
+        minUppercase: 1,
+        minNumbers: 1,
+        minSymbols: 1
+      });
+      if (!strongPassword) {
+        passwordError.textContent =
+          "Mật khẩu tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt.";
+        isValid = false;
+      }
+      if (!validator.isNumeric(phone) || !validator.isLength(phone, { min: 10, max: 10 })) {
+        phoneError.textContent = "Số điện thoại phải gồm đúng 10 chữ số.";
+        isValid = false;
+      }
+
+      const ageNum = Number(ageRaw);
+      if (!ageRaw || !validator.isInt(ageRaw, { min: 18 }) || Number.isNaN(ageNum)) {
+        ageError.textContent = "Tuổi phải từ 18 trở lên.";
+        isValid = false;
+      }
+
+      if (!termsChecked) {
+        termsError.textContent = "Bạn cần đồng ý với điều khoản trước khi đăng ký.";
+        isValid = false;
+      }
+
+      if (isValid) {
+        registerSuccess.textContent = "Đăng ký tài khoản thành công!";
+        registerForm.reset();
+      }
+    });
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>

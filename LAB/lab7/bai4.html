@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bài 4 - Giỏ hàng của bạn</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      padding: 30px;
+      color: #222;
+    }
+    .cart-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 14px 10px;
+      text-align: center;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    th {
+      background-color: #f2f2f2;
+      font-weight: bold;
+    }
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 4px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .btn-dec {
+      background-color: #e5534b;
+    }
+    .btn-inc {
+      background-color: #5cb85c;
+    }
+    .btn-del {
+      background-color: #9e9e9e;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-del:hover {
+      background-color: #757575;
+    }
+    .cart-footer {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+    }
+    .total-text {
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .btn-checkout {
+      background-color: #f0ad4e;
+      color: #fff;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-checkout:hover {
+      background-color: #ec971f;
+    }
+  </style>
+</head>
+<body>
+  <div class="cart-container">
+    <h1>Giỏ hàng của bạn</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Sản phẩm</th>
+          <th>Đơn giá</th>
+          <th>Số lượng</th>
+          <th>Thành tiền</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody id="cart-body"></tbody>
+    </table>
+
+    <div class="cart-footer">
+      <div class="total-text" id="total-price">Tổng tiền: 0₫</div>
+      <button type="button" class="btn-checkout" id="checkout-btn">Thanh toán</button>
+    </div>
+  </div>
+
+  <script>
+    let cart = [
+      { id: 1, name: "Cà phê xanh", price: 180000, quantity: 1 },
+      { id: 2, name: "Cà phê Arabica", price: 120000, quantity: 2 }
+    ];
+
+    const cartBody = document.getElementById("cart-body");
+    const totalPriceEl = document.getElementById("total-price");
+    const checkoutBtn = document.getElementById("checkout-btn");
+
+    function formatVND(amount) {
+      return amount.toLocaleString("vi-VN") + "₫";
+    }
+
+    function renderCart() {
+      cartBody.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartBody.innerHTML = `
+          <tr>
+            <td colspan="5">Giỏ hàng đang trống.</td>
+          </tr>
+        `;
+        totalPriceEl.textContent = "Tổng tiền: 0₫";
+        return;
+      }
+
+      let grandTotal = 0;
+
+      cart.forEach((item) => {
+        const itemTotal = item.price * item.quantity;
+        grandTotal += itemTotal;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${item.name}</td>
+          <td>${formatVND(item.price)}</td>
+          <td>
+            <div class="qty-control">
+              <button type="button" class="qty-btn btn-dec" onclick="changeQuantity(${item.id}, -1)">-</button>
+              <span>${item.quantity}</span>
+              <button type="button" class="qty-btn btn-inc" onclick="changeQuantity(${item.id}, 1)">+</button>
+            </div>
+          </td>
+          <td>${formatVND(itemTotal)}</td>
+          <td>
+            <button type="button" class="btn-del" onclick="removeItem(${item.id})">Xoá</button>
+          </td>
+        `;
+        cartBody.appendChild(tr);
+      });
+
+      totalPriceEl.textContent = `Tổng tiền: ${formatVND(grandTotal)}`;
+    }
+
+    function changeQuantity(id, delta) {
+      const target = cart.find((item) => item.id === id);
+      if (!target) return;
+
+      const nextQty = target.quantity + delta;
+      if (nextQty <= 0) {
+        cart = cart.filter((item) => item.id !== id);
+      } else {
+        target.quantity = nextQty;
+      }
+      renderCart();
+    }
+
+    function removeItem(id) {
+      cart = cart.filter((item) => item.id !== id);
+      renderCart();
+    }
+
+    checkoutBtn.addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("Giỏ hàng của bạn đang trống!");
+        return;
+      }
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      alert(`Xác nhận thanh toán đơn hàng trị giá ${formatVND(total)}!`);
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bài 3 - Danh sách sản phẩm & Icon Like</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f7f7;
+      margin: 0;
+      padding: 30px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .product-list {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .product-card {
+      position: relative;
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    .product-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .heart-btn {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 20px;
+      color: #888;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+      transition: transform 0.15s ease, color 0.2s ease;
+    }
+    .heart-btn:hover {
+      transform: scale(1.08);
+    }
+    .heart-btn.liked {
+      color: #e53935;
+    }
+    .product-name {
+      margin: 14px 0 6px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .product-price {
+      color: #d32f2f;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+    .btn-add {
+      background-color: #5cb85c;
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-add:hover {
+      background-color: #4cae4c;
+    }
+    @media (max-width: 768px) {
+      .product-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Danh sách sản phẩm</h1>
+
+  <div class="product-list">
+    <div class="product-card">
+      <button type="button" class="heart-btn" title="Yêu thích">❤</button>
+      <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=500" alt="Cà phê Arabica"/>
+      <div class="product-name">Cà phê Arabica</div>
+      <div class="product-price">120.000₫</div>
+      <button type="button" class="btn-add">Thêm giỏ hàng</button>
+    </div>
+
+    <div class="product-card">
+      <button type="button" class="heart-btn" title="Yêu thích">❤</button>
+      <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500" alt="Cà phê Robusta"/>
+      <div class="product-name">Cà phê Robusta</div>
+      <div class="product-price">90.000₫</div>
+      <button type="button" class="btn-add">Thêm giỏ hàng</button>
+    </div>
+
+    <div class="product-card">
+      <button type="button" class="heart-btn" title="Yêu thích">❤</button>
+      <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=500" alt="Cà phê xanh"/>
+      <div class="product-name">Cà phê xanh</div>
+      <div class="product-price">180.000₫</div>
+      <button type="button" class="btn-add">Thêm giỏ hàng</button>
+    </div>
+  </div>
+
+  <script>
+    const heartButtons = document.querySelectorAll(".heart-btn");
+
+    heartButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.classList.toggle("liked");
+      });
+    });
+  </script>
+</body>
+</html>

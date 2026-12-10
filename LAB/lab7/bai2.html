@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Bài 2 - Big Sale Countdown</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle, #d32f2f, #7f0000);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .sale-banner {
+      text-align: center;
+      padding: 30px;
+    }
+    .sale-title {
+      background: linear-gradient(90deg, #fbc02d, #ffee58, #fbc02d);
+      color: #b71c1c;
+      font-weight: 900;
+      font-size: 28px;
+      padding: 8px 28px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .ends-in {
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+    .countdown {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .time-box {
+      background: #141414;
+      border: 3px solid #fbc02d;
+      border-radius: 10px;
+      width: 95px;
+      padding: 14px 8px;
+    }
+    .time-value {
+      font-size: 36px;
+      font-weight: bold;
+      color: #ffe082;
+    }
+    .time-label {
+      margin-top: 8px;
+      background: #fbc02d;
+      color: #141414;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 0;
+      border-radius: 4px;
+    }
+    #expired-msg {
+      margin-top: 16px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #fff59d;
+    }
+  </style>
+</head>
+<body>
+  <div class="sale-banner">
+    <div class="sale-title">BIG SALE</div>
+    <div class="ends-in">ENDS IN</div>
+
+    <div class="countdown">
+      <div class="time-box">
+        <div class="time-value" id="days">02</div>
+        <div class="time-label">DAYS</div>
+      </div>
+      <div class="time-box">
+        <div class="time-value" id="hours">20</div>
+        <div class="time-label">HOURS</div>
+      </div>
+      <div class="time-box">
+        <div class="time-value" id="minutes">15</div>
+        <div class="time-label">MINUTES</div>
+      </div>
+      <div class="time-box">
+        <div class="time-value" id="seconds">27</div>
+        <div class="time-label">SECONDS</div>
+      </div>
+    </div>
+
+    <div id="expired-msg"></div>
+  </div>
+
+  <script>
+    let totalSeconds =
+      2 * 86400 + 20 * 3600 + 15 * 60 + 27;
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+    const expiredEl = document.getElementById("expired-msg");
+
+    function padZero(num) {
+      return String(num).padStart(2, "0");
+    }
+
+    function renderCountdown() {
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      daysEl.textContent = padZero(days);
+      hoursEl.textContent = padZero(hours);
+      minutesEl.textContent = padZero(minutes);
+      secondsEl.textContent = padZero(seconds);
+    }
+
+    renderCountdown();
+
+    const timer = setInterval(() => {
+      if (totalSeconds <= 0) {
+        clearInterval(timer);
+        expiredEl.textContent = "Chương trình Big Sale đã kết thúc!";
+        return;
+      }
+      totalSeconds--;
+      renderCountdown();
+    }, 1000);
+  </script>
+</body>
+</html>
